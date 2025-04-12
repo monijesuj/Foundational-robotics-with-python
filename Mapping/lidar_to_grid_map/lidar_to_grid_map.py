@@ -5,7 +5,7 @@ LIDAR to 2D grid map example
 author: Erno Horvath, Csaba Hajdu based on Atsushi Sakai's scripts
 
 """
-
+import os
 import math
 from collections import deque
 
@@ -210,7 +210,9 @@ def main():
     """
     print(__file__, "start")
     xy_resolution = 0.02  # x-y grid resolution
-    ang, dist = file_read("lidar01.csv")
+    basepath = os.path.dirname(__file__)
+    cvd_path = os.path.join(basepath, "lidar01.csv")
+    ang, dist = file_read(cvd_path)
     ox = np.sin(ang) * dist
     oy = np.cos(ang) * dist
     occupancy_map, min_x, max_x, min_y, max_y, xy_resolution = \
